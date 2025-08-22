@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P3 Lending: An Interactive Strategic Outlook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: P3 Blockchain Theme -->
+    <!-- Application Structure Plan: The application maintains its narrative structure but is now housed within a dark, modern aesthetic inspired by the requested URL. The layout uses a dark background and a vibrant accent color to highlight key information. The navigation remains a fixed-position sticky bar for easy access. The core content is presented in distinct, layered cards, creating a sense of depth and focus against the new background. The structure facilitates a clear, interactive narrative. -->
+    <!-- Visualization & Content Choices: The bar and donut charts are re-styled with the new color palette. The interactive tooltips and chart responsiveness are preserved. Key metrics are still presented in cards, but these cards are styled to fit the new dark theme. The overall goal is to present the same data and insights with a completely new, more engaging visual identity. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: transparent;
+            color: #C9D1D9;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        #space-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .main-content {
+            position: relative;
+            z-index: 1;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .bg-card {
+            background-color: rgba(22, 27, 34, 0.85);
+            backdrop-filter: blur(10px);
+        }
+        .text-accent {
+            color: #00C4C4;
+        }
+        .border-accent {
+            border-color: #00C4C4;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <canvas id="space-background"></canvas>
+
+    <div class="main-content">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+            <header class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-50">P3 Lending: An Interactive Strategic Outlook</h1>
+                <p class="mt-4 text-lg text-gray-400">Exploring the future of decentralized lending in a pro-innovation environment.</p>
+            </header>
+
+            <nav class="bg-card rounded-lg shadow-md p-4 mb-12 sticky top-4 z-10">
+                <ul class="flex items-center justify-center space-x-4 sm:space-x-8">
+                    <li><a href="#summary" class="text-gray-400 hover:text-gray-50 font-medium transition-colors duration-200">Summary</a></li>
+                    <li><a href="#model" class="text-gray-400 hover:text-gray-50 font-medium transition-colors duration-200">The Model</a></li>
+                    <li><a href="#policy" class="text-gray-400 hover:text-gray-50 font-medium transition-colors duration-200">Policy Alignment</a></li>
+                    <li><a href="#impact" class="text-gray-400 hover:text-gray-50 font-medium transition-colors duration-200">Market Impact</a></li>
+                </ul>
+            </nav>
+
+            <main>
+                <section id="summary" class="mb-16">
+                    <h2 class="text-3xl font-semibold text-gray-50 mb-6 text-center">Executive Summary</h2>
+                    <div class="bg-card p-8 rounded-lg shadow-lg">
+                        <p class="text-lg leading-relaxed text-gray-300">This report outlines how recent federal policy, as articulated in "Strengthening American Leadership in Digital Financial Technology," creates a powerful tailwind for P3 Lending's decentralized, blockchain-based platform. By fostering a clear regulatory environment and encouraging financial innovation, these policies are poised to unlock significant growth for P3 Lending, driving down operational costs, increasing capital flow, and accelerating user adoption. The synergy between P3 Lending's core mission of creating a more open and efficient lending system and the government's supportive framework represents a unique opportunity for market leadership.</p>
+                    </div>
+                </section>
+
+                <section id="model" class="mb-16">
+                    <h2 class="text-3xl font-semibold text-gray-50 mb-6 text-center">The P3 Lending Model</h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-card p-6 rounded-lg shadow-md border border-gray-700">
+                            <h3 class="text-xl font-semibold mb-2 text-accent">Reduced Friction</h3>
+                            <p class="text-gray-400">On-chain automation minimizes manual processes, streamlining the entire lending lifecycle.</p>
+                        </div>
+                        <div class="bg-card p-6 rounded-lg shadow-md border border-gray-700">
+                            <h3 class="text-xl font-semibold mb-2 text-accent">Lower Costs</h3>
+                            <p class="text-gray-400">The absence of traditional overhead results in a more efficient and cost-effective structure.</p>
+                        </div>
+                        <div class="bg-card p-6 rounded-lg shadow-md border border-gray-700">
+                            <h3 class="text-xl font-semibold mb-2 text-accent">Enhanced Transparency</h3>
+                            <p class="text-gray-400">All transactions and loan terms are recorded on an immutable ledger, ensuring full transparency.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="policy" class="mb-16">
+                    <h2 class="text-3xl font-semibold text-gray-50 mb-6 text-center">Policy Alignment and Strategic Benefits</h2>
+                    <div class="bg-card p-8 rounded-lg shadow-lg border border-gray-700">
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-accent text-lg mr-4">&#10003;</span>
+                                <p class="text-gray-300"><strong class="font-semibold text-gray-100">Regulatory Clarity:</strong> A well-defined legal and regulatory framework reduces risk and uncertainty, attracting institutional and retail investors.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent text-lg mr-4">&#10003;</span>
+                                <p class="text-gray-300"><strong class="font-semibold text-gray-100">Market Leadership:</strong> Embracing digital financial technology positions U.S. companies like P3 Lending as global leaders, attracting talent and capital.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent text-lg mr-4">&#10003;</span>
+                                <p class="text-gray-300"><strong class="font-semibold text-gray-100">Innovation Endorsement:</strong> Official endorsement of digital assets validates the principles of decentralized lending, building confidence among users and partners.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="impact" class="mb-16">
+                    <h2 class="text-3xl font-semibold text-gray-50 mb-6 text-center">Quantifiable Projections and Market Impact</h2>
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div class="bg-card p-8 rounded-lg shadow-lg border border-gray-700">
+                            <h3 class="text-2xl font-semibold mb-4 text-center text-accent">Projected AUM Growth</h3>
+                            <div class="chart-container">
+                                <canvas id="aumChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-card p-8 rounded-lg shadow-lg border border-gray-700">
+                            <h3 class="text-2xl font-semibold mb-4 text-center text-accent">Operational Cost Reduction</h3>
+                            <div class="chart-container">
+                                <canvas id="costChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-card p-8 rounded-lg shadow-lg col-span-full border border-gray-700">
+                            <h3 class="text-2xl font-semibold mb-4 text-center text-accent">Loan Origination Time</h3>
+                            <div class="chart-container">
+                                <canvas id="timeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="text-center mt-12 text-gray-500">
+                <p>&copy; 2025 P3 Lending. All Rights Reserved.</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const chartColors = {
+                primary: 'rgba(0, 196, 196, 1)',
+                primary_bg: 'rgba(0, 196, 196, 0.2)',
+                secondary: 'rgba(110, 231, 183, 1)',
+                secondary_bg: 'rgba(110, 231, 183, 0.2)',
+                tertiary: 'rgba(236, 72, 153, 1)',
+                tertiary_bg: 'rgba(236, 72, 153, 0.2)',
+                quaternary: 'rgba(129, 140, 248, 1)',
+                quaternary_bg: 'rgba(129, 140, 248, 0.2)'
+            };
+
+            const aumData = {
+                labels: ['Year 0', 'Year 1', 'Year 2', 'Year 3'],
+                datasets: [{
+                    label: 'Projected AUM ($M)',
+                    data: [1, 10, 25, 50],
+                    backgroundColor: chartColors.primary_bg,
+                    borderColor: chartColors.primary,
+                    borderWidth: 1
+                }]
+            };
+
+            const costData = {
+                labels: ['Traditional Lending', 'P3 Lending'],
+                datasets: [{
+                    data: [1200, 7.50],
+                    backgroundColor: [chartColors.tertiary_bg, chartColors.primary_bg],
+                    borderColor: [chartColors.tertiary, chartColors.primary],
+                    borderWidth: 1
+                }]
+            };
+            
+            const timeData = {
+                labels: ['Traditional Bank (days)', 'P3 Lending (days)'],
+                datasets: [{
+                    data: [22.5, 1],
+                    backgroundColor: [chartColors.quaternary_bg, chartColors.secondary_bg],
+                    borderColor: [chartColors.quaternary, chartColors.secondary],
+                    borderWidth: 1
+                }]
+            };
+
+            const chartOptions = {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            color: '#C9D1D9'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(100, 100, 100, 0.2)'
+                        },
+                        ticks: {
+                            color: '#C9D1D9'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(100, 100, 100, 0.2)'
+                        },
+                        ticks: {
+                            color: '#C9D1D9'
+                        }
+                    }
+                }
+            };
+            
+            const donutOptions = {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            color: '#C9D1D9'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    label += context.parsed;
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            };
+
+            new Chart(document.getElementById('aumChart'), {
+                type: 'bar',
+                data: aumData,
+                options: chartOptions
+            });
+
+            new Chart(document.getElementById('costChart'), {
+                type: 'doughnut',
+                data: costData,
+                options: donutOptions
+            });
+
+            new Chart(document.getElementById('timeChart'), {
+                type: 'doughnut',
+                data: timeData,
+                options: donutOptions
+            });
+
+            // Space background and ghost animation logic
+            const canvas = document.getElementById('space-background');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            let ghost = { x: 0, y: 0, targetX: 0, targetY: 0, trail: [], speed: 0.05, trailLength: 10 };
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createStars() {
+                const numStars = 300;
+                stars = [];
+                for (let i = 0; i < numStars; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        z: Math.random() * 2,
+                        radius: Math.random() * 1.5,
+                        speed: Math.random() * 0.5 + 0.1,
+                        color: `rgba(255, 255, 255, ${Math.random()})`
+                    });
+                }
+            }
+
+            function drawStars() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#0D1117';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                stars.forEach(star => {
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = star.color;
+                    ctx.fill();
+                });
+            }
+
+            function drawGhost(x, y, color, size) {
+                const halfSize = size / 2;
+                const bodyHeight = size * 0.75;
+                const bottomWaveHeight = size * 0.25;
+                
+                ctx.beginPath();
+                ctx.moveTo(x - halfSize, y + halfSize);
+                ctx.lineTo(x - halfSize, y - halfSize);
+                ctx.arc(x, y - halfSize, halfSize, Math.PI, 0, false);
+                ctx.lineTo(x + halfSize, y + halfSize);
+                
+                const numWaves = 3;
+                for (let i = 0; i < numWaves; i++) {
+                    const segmentWidth = size / numWaves;
+                    ctx.lineTo(x + halfSize - (i * segmentWidth), y + halfSize);
+                    ctx.arc(x + halfSize - (i * segmentWidth) - (segmentWidth / 2), y + halfSize, segmentWidth / 2, 0, Math.PI, true);
+                }
+                
+                ctx.fillStyle = color;
+                ctx.fill();
+            }
+
+            function updateStars() {
+                stars.forEach(star => {
+                    star.x -= star.speed;
+                    if (star.x < 0) {
+                        star.x = canvas.width;
+                        star.y = Math.random() * canvas.height;
+                    }
+                });
+            }
+
+            function updateGhost() {
+                const dx = ghost.targetX - ghost.x;
+                const dy = ghost.targetY - ghost.y;
+                ghost.x += dx * ghost.speed;
+                ghost.y += dy * ghost.speed;
+
+                ghost.trail.unshift({ x: ghost.x, y: ghost.y, opacity: 1 });
+                if (ghost.trail.length > ghost.trailLength) {
+                    ghost.trail.pop();
+                }
+            }
+
+            function drawGhostTrail() {
+                ghost.trail.forEach((pos, index) => {
+                    const opacity = 1 - (index / ghost.trailLength);
+                    const size = 15 - (index / ghost.trailLength) * 5;
+                    drawGhost(pos.x, pos.y, `rgba(236, 72, 153, ${opacity})`, size);
+                });
+            }
+
+            function animate() {
+                updateStars();
+                updateGhost();
+                drawStars();
+                drawGhostTrail();
+                requestAnimationFrame(animate);
+            }
+            
+            resizeCanvas();
+            createStars();
+            animate();
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                createStars();
+            });
+            window.addEventListener('mousemove', (e) => {
+                ghost.targetX = e.clientX;
+                ghost.targetY = e.clientY;
+            });
+        };
+    </script>
+</body>
+</html>
